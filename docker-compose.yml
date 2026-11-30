@@ -1,0 +1,23 @@
+services:
+  secflow:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      SECFLOW_HOST: "0.0.0.0"
+      SECFLOW_PORT: "8000"
+      SECFLOW_DATABASE_URL: "sqlite:////app/data/vulns.db"
+    volumes:
+      - secflow_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+
+volumes:
+  secflow_data:

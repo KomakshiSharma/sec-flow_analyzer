@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecFlow Analyzer — Architecture & Flow Security</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">SF</span>
+      <div>
+        <h1>SecFlow Analyzer</h1>
+        <p class="subtitle">Architecture, Execution Flow &amp; Reachability Security Engine</p>
+      </div>
+    </div>
+    <div class="controls">
+      <span id="dataset-badge" class="pill">Dataset: checking...</span>
+      <button id="btn-open-dataset" class="btn btn-secondary" type="button">Import Dataset</button>
+      <label class="select-wrap">
+        <span>LLM:</span>
+        <select id="llm-provider">
+          <option value="none" selected>None (Deterministic Only)</option>
+          <option value="gemini">Gemini</option>
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic</option>
+          <option value="ollama">Ollama (Local)</option>
+        </select>
+      </label>
+      <button id="btn-load-sample" class="btn btn-secondary" type="button">Load Sample App</button>
+      <button id="btn-scan" class="btn btn-primary" type="button">Analyze Real-Time</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="pane editor-pane">
+      <div class="pane-header">
+        <div id="file-tabs" class="tabs"></div>
+        <div class="file-actions">
+          <button id="btn-add-file" class="btn btn-small" type="button">+ Add File</button>
+          <button id="btn-remove-file" class="btn btn-small btn-danger" type="button">Remove</button>
+        </div>
+      </div>
+      <textarea id="code-editor" spellcheck="false" placeholder="Paste your Python, JavaScript, TypeScript code or dependency manifest here..."></textarea>
+    </section>
+
+    <section class="pane results-pane">
+      <div class="status-bar">
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <span id="status-text" class="status-text">Ready to analyze.</span>
+        </div>
+        <div id="risk-badge" class="risk-badge">Risk: --</div>
+      </div>
+
+      <div class="result-tabs">
+        <button class="rtab active" data-tab="findings" type="button">Findings (<span id="count-findings">0</span>)</button>
+        <button class="rtab" data-tab="architecture" type="button">Architecture &amp; Flows</button>
+        <button class="rtab" data-tab="dependencies" type="button">Dependencies</button>
+      </div>
+
+      <div id="panel-findings" class="panel active"></div>
+      <div id="panel-architecture" class="panel"></div>
+      <div id="panel-dependencies" class="panel"></div>
+    </section>
+  </main>
+
+  <dialog id="dataset-dialog" class="modal">
+    <form id="dataset-form" method="dialog">
+      <h2>Import Vulnerability Dataset</h2>
+      <p class="modal-note">Upload JSON, JSONL, CSV, OSV, or NVD advisory files into the local SQLite store.</p>
+      <label>Dataset Name
+        <input id="ds-name" type="text" required placeholder="e.g. internal-advisories" />
+      </label>
+      <label>Format
+        <select id="ds-format">
+          <option value="custom_json">Custom JSON</option>
+          <option value="osv_json">OSV JSON</option>
+          <option value="jsonl">JSONL</option>
+          <option value="csv">CSV</option>
+          <option value="nvd_json">NVD JSON</option>
+        </select>
+      </label>
+      <label>Dataset File
+        <input id="ds-file" type="file" required />
+      </label>
+      <label>Optional Field Mapping (JSON)
+        <textarea id="ds-mapping" rows="4" placeholder='{"field_map": {"external_id": "cve", "package_name": "pkg"}}'></textarea>
+      </label>
+      <div id="ds-status" class="modal-status"></div>
+      <div class="modal-actions">
+        <button id="btn-close-dataset" class="btn btn-secondary" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Import</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
